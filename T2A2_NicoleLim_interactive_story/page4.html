@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      font-family: "Fredoka", sans-serif;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    body.fade-out {
+      opacity: 0;
+    }
+
+    .overlay-container {
+      position: relative;
+      width: min(100vw, 960px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .empty-ipad {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .empty-ipad img.ipad {
+      width: 80%;
+      height: auto;
+      display: block;
+    }
+
+    .hand-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 3;             
+      pointer-events: none;
+    }
+
+    .left-hand {
+      position: absolute;
+      top: 35%;
+      left: 12%;
+      width: 30%;             
+      height: auto;
+    }
+
+    .right-hand {
+      position: absolute;
+      top: 40%;
+      right: 6.3%;
+      width: 30%;
+      height: auto;
+    }
+
+    .instagram-icon {
+      position: absolute;
+      top: 46%;
+      left: 57%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      display: inline-block;
+      width: 20%;
+      height: auto;
+    }
+
+    .instagram-icon img {
+      width: 40%;
+      height: auto;
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="fade-out">
+  <div class="overlay-container">
+    <img src="background-2.png" alt="Background" class="background">
+
+    <div class="empty-ipad">
+      <img src="pg-4-ipad.png" alt="iPad" class="ipad">
+    </div>
+
+    <div class="hand-wrapper">
+      <img src="left-hand.png" class="left-hand" alt="Left hand">
+      <img src="right-hand.png" class="right-hand" alt="Right hand">
+    </div>
+
+    <a href="newpage5.html" class="instagram-icon">
+      <img src="instagram-logo2.webp" alt="Open message">
+    </a>
+  </div>
+
+  <script>
+  document.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+
+    window.addEventListener('load', () => {
+      document.body.classList.remove('fade-out');
+    });
+  </script>
+</body>
+</html>

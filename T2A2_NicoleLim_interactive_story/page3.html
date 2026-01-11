@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .overlay-container {
+      position: relative;
+      width: 90vw;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .overlay-container .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .rounded-rect {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+
+      width: 73%;
+      height: 56%;
+      background-color: #fce9bc;
+      border-radius: 2vmin;
+      border: 0.4vw solid white;
+      box-sizing: border-box;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4% 4% 4%;
+    }
+
+    .instructions {
+      font-weight: 400;
+      font-size: 1.4vw;   
+      color: black;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .title-rectangle {
+      position: absolute;
+      top: 23%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+
+      width: 31%;
+      height: 12%;
+      background-color: #fce9bc;
+      border-radius: 2vmin;
+      border: 0.4vw solid white;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .title-text {
+      font-weight: 600;
+      font-size: 2.2vw;   
+      color: black;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .next-button {
+      position: absolute;
+      top: 77%;
+      left: 73%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+
+      width: 18%;
+      height: 10%;
+      background-color: #fce9bc;
+      border-radius: 3vmin;
+      border: 0.4vw solid white;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-weight: 600;
+      font-size: 1.4vw;   
+      color: black;
+      animation: pulse 1.5s ease-in-out infinite;
+      box-sizing: border-box;
+
+      cursor: pointer; 
+      transition: box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .next-button:hover {
+      background-color: #ffeabf;
+      box-shadow: 0 0.8vmin 1.6vmin rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes pulse {
+      0%   { transform: translate(-50%, -50%) scale(1); }
+      50%  { transform: translate(-50%, -50%) scale(1.1); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-container">
+    <img src="purple-background.png" alt="Purple background" class="background">
+
+    <div class="rounded-rect">
+      <div class="instructions">
+        <ol>
+          <ul>
+            <li>Read each DM carefully - some lines may look legit, but hide red flags.</li>
+            <li>Choose the best response from the options given.</li>
+            <li>See the consequences of your choice - whether you fell for a scam or stayed safe.</li>
+            <li>Learn how small online decisions can protect you from impersonation, image abuse, and data theft.</li>
+          </ul>
+        </ol>
+      </div>
+    </div>
+
+    <div class="title-rectangle">
+      <div class="title-text">HOW TO PLAY</div>
+    </div>
+
+    <a href="page4.html">
+      <div class="next-button">START GAME</div>
+    </a>
+  </div>
+</body>
+<script>
+    document.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+
+  function fadeToPage(event, url) {
+      event.preventDefault();
+      document.body.classList.add('fade-out');
+
+      setTimeout(() => {
+        window.location.href = url;
+      }, 600);
+    }
+</script>
+</html>

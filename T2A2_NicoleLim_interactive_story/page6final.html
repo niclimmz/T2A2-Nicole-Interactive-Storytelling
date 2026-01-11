@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .overlay-container {
+      position: relative;
+      width: 90vw;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      overflow:hidden;
+    }
+
+    .overlay-container .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .base-ipad{
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow:hidden;
+    }
+
+    .base-ipad img.ipad{
+        width: 90%;
+        height: auto;
+        display: block;
+    }
+
+    .bottominnisfree{
+        position: absolute;
+        top:68.5%;
+        left:21.5%;
+        z-index: 3;
+        width: 4%;
+        height: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none; 
+    }
+
+    .msg-bubble{
+        position: absolute;
+        top: 50%;
+        left: 52%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+
+        width: 50%;
+        height: 59%;
+        background-color: #d9d9d9;
+        border-radius: 15px;
+        box-sizing: border-box;
+        overflow: hidden;              /* clip text inside */
+        padding: 4% 5%;                /* inner padding for text */
+
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+
+        cursor: default;
+        pointer-events:auto;
+    }
+
+    /* no longer absolutely positioned; lives inside the bubble */
+    .collab-text{
+        position: relative;
+        top:-17%;
+        left:-5%;
+        width: 100%;
+        font-weight: 100;
+        font-size: 1.7vmin;
+        color: black;
+        text-align: justify;
+        white-space: normal;
+        margin: 0;
+        z-index: 4;
+    }
+
+    .collab-text b {
+    font-weight: 600; /* matches the Fredoka weight you loaded */
+    }
+
+    .highlight-campaign {
+        font-weight: 400;
+        font-size: 1.8vmin;
+        color: #3b7c3b;              
+    }
+    .angel-circle{
+        position: absolute;
+        top: 75%;      
+        left: 78%;
+        transform: translate(-50%, -50%) scale(0);
+        z-index: 5;
+
+        width: 20%;          
+        height: 35%;         
+        background-color: #e9c7e2;
+        border-radius: 100px;
+        border: 0.4vw solid white;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        opacity: 0;
+        animation: angel-pop-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .default-angel img {
+        position: absolute;
+        top: -35%;
+        left: -22%;
+        width: 150%;
+        height: auto;
+        display: block;
+        z-index:4;
+    }
+    @keyframes angel-pop-in {
+      0% {
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.03);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+
+    .angel-sparkle {
+        position: absolute;
+        top: 75%;
+        left: 78%;
+        transform: translate(-50%, -50%);
+        width: 24%;
+        height: 40%;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 5;
+        
+        background: radial-gradient(circle, rgba(255,255,255,0.8) 0, transparent 60%);
+        opacity: 0;
+        animation: sparkle-spin 0.8s ease-out forwards;
+    }
+    @keyframes sparkle-spin {
+        0% {
+            transform: translate(-50%, -50%) rotate(0deg) scale(1);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -50%) rotate(360deg) scale(2.1);
+            opacity: 0;
+        }
+    }
+
+    .thoughts-text{
+        position: absolute;
+        top: 45%;
+        left: 54%;
+        transform: translate(-50%, -50%);
+        
+        width: 80%;              
+        font-weight: 100;
+        font-size: 16px;
+        color: black;
+        text-align: center;      
+        white-space: normal;     
+        margin: 0;
+        z-index: 4;
+    }
+
+    .angel-thoughts img{
+        position: absolute;
+        transform: translate(-50%, -50%);
+        top: 50%;
+        left: 54%; 
+        width: 40%;
+        height: auto;
+        display: block;
+        z-index:4;
+
+        animation:
+        bubble-fade-in 1s ease-out forwards,
+        pulse 1.5s ease-in-out infinite 0.6s;
+        
+    }
+    @keyframes bubble-fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+    }
+    
+    @keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.03);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    }
+
+    .continue-button {
+        position: absolute;
+        top: 58%;
+        left: 61%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+
+        width: 12%;                  
+        height: 8%;                 
+        background-color: #fce9bc;
+        border-radius: 3vmin;
+        border: 0.35vw solid white;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-weight: 550;
+        font-size: 1.8vmin;         
+        color: black;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        cursor: pointer;
+        pointer-events: none;
+    }
+    .continue-button.button-2{
+        position:absolute;
+        top:53%;
+        left:64%;
+    }
+
+    .continue-button.visible {
+        opacity: 1;
+        pointer-events: auto; 
+    }
+
+    .default-angel.hide,
+    .angel-thoughts.hide,
+    .thoughts-text.hide {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    }
+
+    .q-rectangle {
+    position: absolute;
+    top: 18.3%;   
+    left: 21.2%;    
+    width: 57.5%;    
+    height: 63.7%;   
+
+    background-color: #e9c7e2;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0);
+    z-index: 3;            
+    }
+
+    .q-rectangle.wipe-in {
+    animation: q1-wipe-in 0.6s ease-out forwards;
+    pointer-events: auto;
+    opacity: 1;
+    }
+
+    @keyframes q1-wipe-in {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    }
+    .warning-flag {
+        cursor: pointer;
+    }
+    .question-no{
+        position: absolute;
+        top: -8%;
+        left: 4%;
+        z-index: 4;
+        width: 25%;
+    }
+    .question2{
+        position: absolute;
+        top: 10%;
+        left: 27%;
+        z-index: 4;
+
+        font-weight: 600;
+        font-size: 18px;
+        color: black; 
+    }
+    .highlight-question{
+        font-weight: 600;
+        font-size: 2.5vmin;
+        color: #fce9bc;  
+    }
+    .option-rectangle {
+    position: absolute;
+    left: 18%;
+    width: 69%;
+    height: 18%;
+    border-radius: 999px;          
+    border: 0.3vw solid #fce9bc;    
+    background-color: transparent;  
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+    padding-right: 6%;             
+    z-index: 5;
+    }
+
+    .option-rectangle.rectangle-1 { top: 32%; }
+    .option-rectangle.rectangle-2 { top: 53%; }
+    .option-rectangle.rectangle-3 { top: 73%; }
+
+
+    .option-circle {
+    position: absolute;
+    left: 7.1%;                        
+    top: 50%;
+    transform: translate(-50%, -50%); 
+    width: 15%;                     
+    aspect-ratio: 1 / 1;            
+    border-radius: 50%;
+    border: 0.3vw solid #fce9bc;    
+    background-color: transparent;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    z-index: 6;
+    }
+
+    .option-circle img {
+    width: 79%;
+    height: auto;
+    display: block;
+    }
+
+    .option-text {
+    margin: 0;
+    font-weight: 400;
+    font-size: 12px;
+    color: black;
+    line-height: 1.3;
+    padding-left:5%;
+    }
+
+    /* Option visual states */
+    .option-rectangle {
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .option-rectangle.selected-correct,.option-circle.option-rectangle.selected-correct {
+    background-color: #6fdc6f;    
+    border-color: #3ba83b;
+    transform: scale(1.01);
+    }
+
+    .option-rectangle.selected-wrong,.option-circle.option-rectangle.selected-wrong {
+    background-color: #ff7070;   
+    border-color: #c62828;
+    transform: scale(1.01);
+    }
+
+    .option-rectangle.faded {
+    opacity: 0.25;
+    }
+
+    
+    .ipad-feedback-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background-color: rgba(0, 255, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    }
+
+    .ipad-feedback-overlay.show-success {
+    background-color: rgba(0, 255, 0, 0.25);
+    opacity: 1;
+    }
+
+    .ipad-feedback-overlay.show-error {
+    background-color: rgba(255, 0, 0, 0.25);
+    opacity: 1;
+    }
+    .happy-angel,
+    .sad-angel {
+    position: absolute;
+    top: 50%;
+    left: 80%;
+    transform: translate(-50%, -50%); 
+    z-index: 8;
+    width: 20%;
+    height: 35%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    opacity: 0;          
+    transition: opacity 0.4s ease;
+    }
+
+    .happy-angel.pop-in,
+    .sad-angel.pop-in {
+        animation: angel-pop-in 0.8s ease-out forwards;
+    }
+      
+    .hidden {
+        display: none;    
+    }
+
+
+    .angel-circle.happy-angel-circle {
+    background-color: #fce9bc;
+    border-radius: 100px;
+    border: 0.4vw solid white;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    opacity: 1;
+    }
+
+
+    /* sparkle for happy angel */
+    .happy-angel .angel-sparkle, .sad-angel .angel-sparkle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140%;
+    height: 140%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0, transparent 60%);
+    opacity: 0;
+    animation: sparkle-spin 0.8s ease-out forwards;
+    }
+
+    .reaction-angel-img {
+    position: absolute;
+    top: 63%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    width: 137%;                    
+    height: auto;
+    }
+
+    @keyframes bubble-fade-only {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+    }
+
+    .angel-explanation {
+    position: absolute;
+    top: -5%;
+    left: -57%;
+    transform: translate(-50%, -50%);
+    width: 180%;
+    opacity: 0;                
+    }
+
+    .angel-explanation.show-bubble {
+    animation: bubble-fade-only 0.5s ease-out forwards;
+    }
+
+    .speech-bubble {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow:hidden;
+    }
+
+    .reaction-text {
+    position: absolute;
+    top: 45%;
+    left: 43%;
+    transform: translate(-50%, -50%);
+    width: 67%;           
+    padding: 0 4%;        
+    font-weight: 100;
+    font-size: 14px;    
+    line-height: 1.4;
+    color: black;
+    text-align:justify;
+    pointer-events: none;
+    }
+
+    .feedback-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background-color: transparent;
+    pointer-events: none;
+    }
+    
+
+    .ipad-white-overlay {
+        position: absolute;
+        top: 18.3%;   
+        left: 21.2%;    
+        width: 57.5%;    
+        height: 63.7%; 
+        background: black;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 12;            
+        transition: opacity 0.8s ease;
+    }
+
+    .ipad-white-overlay.show {
+      opacity: 1;              
+    }
+
+    .end-overlay {
+      position: absolute;
+      top: 18.3%;
+      left: 21.2%;
+      width: 57.5%;
+      height: 63.7%;
+      background: white;   
+      opacity: 0;
+      pointer-events: none;
+      z-index: 13;
+      transition: opacity 0.8s ease;
+    }
+
+    .end-overlay.show {
+      opacity: 0.7;
+    }
+
+    .final-question {
+      position: absolute;
+      top: 28%;              
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;           
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.4;
+      color: black;
+      text-align: center;
+      opacity: 0;           
+      z-index: 14;         
+      pointer-events: none;
+  }
+
+  .final-option1,
+  .final-option2 {
+      position: absolute;
+      top: 70%;                      
+      left: 50%;                      
+      transform: translate(-50%, -50%) scale(1);
+      z-index: 14;
+
+      width: 22%;
+      height: 10%;
+      background-color: #fce9bc;
+      border-radius: 3vmin;
+      border: 0.35vw solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-weight: 550;
+      font-size: 2vmin;
+      color: black;
+      opacity: 0;
+      cursor: pointer;
+      pointer-events: none;
+
+      transition: opacity 0.5s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .final-option1 { transform: translate(-120%, -50%) scale(1); }  
+  .final-option2 { transform: translate(20%, -50%) scale(1); }    
+
+  .final-option-visible {
+      opacity: 1;
+      pointer-events: auto;
+  }
+
+  /* visually disabled state for final ACCEPT/REJECT */
+  .final-option-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .final-option1:hover {
+      transform: translate(-120%, -50%) scale(1.07);
+      box-shadow: 0 0.4vmin 0.8vmin rgba(0, 0, 0, 0.15);
+  }
+  .final-option2:hover {
+      transform: translate(20%, -50%) scale(1.07);
+      box-shadow: 0 0.4vmin 0.8vmin rgba(0, 0, 0, 0.15);
+  }
+
+  .default-angel.final-qn-angel .angel-circle {
+    top: 40%;     
+    left: 65%;
+  }
+
+  .default-angel.final-qn-angel .angel-sparkle {
+    top: 40%;
+    left: 65%;
+  }
+
+  .default-angel.final-qn-angel .angel-thoughts img {
+    top: 28%;
+    left: 40%;
+    width: 35%;
+  }
+
+  .default-angel.final-qn-angel .thoughts-text {
+    top: 28%;
+    left: 40%;
+    width:30%;
+    font-size: 1.7vmin;  
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .default-angel.final-qn-angel .angel-circle,
+  .default-angel.final-qn-angel .angel-thoughts img {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  
+  .default-angel.final-qn-angel .angel-circle.pop-in,
+  .default-angel.final-qn-angel .angel-thoughts img.pop-in {
+    animation: angel-pop-in 0.8s ease-out forwards;
+  }
+
+  .default-angel.final-qn-angel .angel-sparkle {
+    top: 40%;
+    left: 70%;
+    width: 24%;
+    height: 40%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: sparkle-spin 0.8s ease-out forwards;
+  }
+
+  .rejected-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 35%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  @keyframes result-pop-in-out {
+    0% {
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+    }
+    20% {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 1;
+    }
+    70% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+    }
+  }
+
+  .rejected-img.show-result {
+    animation: result-pop-in-out 4s ease-in-out forwards;
+  }
+
+
+  .base-ipad-content {
+    transition: opacity 0.5s ease;
+  }
+
+  .base-ipad-content.faded-out {
+    opacity: 0;
+  }
+
+  .fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .angel-circle.pop-in {
+    animation: angel-pop-in 0.8s ease-out forwards;
+  }
+
+  .default-angel.pulse {
+    animation: angel-pulse 1.5s ease-in-out infinite;
+  }
+
+  .danger-word {
+    color: #c62828;
+    font-weight: 600;
+  }
+
+  .safe-word {
+    color: #2e7d32;
+    font-weight: 600;
+  }
+
+  .takeaway-rect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 60%;
+    min-height: 80%;
+    padding: 2.5% 3%;
+    background-color: #e9c7e2;
+    border-radius: 3vmin;
+    border: 0.35vw solid white;
+
+    display: flex;
+    flex-direction: column;       
+    justify-content: flex-start;  
+    align-items: center;
+    text-align: left;
+
+    font-weight: 500;
+    font-size: 1.8vmin;
+    color: #000;
+
+    gap: 1vmin;                  
+    opacity: 0;
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  .takeaway-title {
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 4.5vmin;
+    margin-bottom: 0.5vmin;
+    color:#fce9bc;
+    border-color:#ffffff
+  }
+
+  #takeaway-rect-text {
+    width: 100%;
+  }
+  
+  .takeaway-rect.show {
+    animation: takeaway-rect-pop 0.5s ease-out forwards;
+    pointer-events: auto;  
+  }
+
+  @keyframes takeaway-rect-pop {
+    0% {
+      transform: translate(-50%, -50%) scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: translate(-50%, -50%) scale(1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .takeaway-done {
+    align-self: center;
+    margin-top: 1vmin;
+    padding: 1.4vmin 5vmin;      
+    min-width: 20%;  
+    border-radius: 2vmin;
+    border: 0.25vw solid white;
+    background-color: #fce9bc;
+    color: #fff;
+    font-weight: 600;
+    font-size: 2vmin;
+    text-align:center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  /* visually disabled state for DONE until user clicks angel's CONTINUE */
+  .takeaway-done.disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .takeaway-done:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.4vmin 0.8vmin rgba(0, 0, 0, 0.25);
+    background-color: #222;
+  }
+
+  .fade-cover {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;             
+    transition: opacity 0.8s ease;
+  }
+
+  .fade-cover.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+ </style>
+</head>
+<body>
+    <div class="overlay-container">
+        <img src="background-2.png" class="background">
+        <div class="base-ipad">
+            <img src="ipad-page-3.png" class="ipad">
+            <div class="ipad-feedback-overlay" id="ipad-overlay">
+            </div>
+            <img src="innisfree-logo.svg" class="bottominnisfree base-ipad-content">
+            <div class="base-ipad-content msg-bubble">
+                <h3 class="collab-text">
+                    <p>Hey there <b>@yourusername123</b>!</p>
+                    <p>I'm Emily from Innisfree's Global Influencer Partnerships Team!</p>
+
+                    <p>We're currently running our <span class="highlight-campaign">Green Glow Holiday Drop 2026 campaign</span> and think you'd be a perfect fit as one of our ambassadors.
+                    The collaboration includes <span class="warning-flag" data-flag="payment"><b>a fixed payment of 2,600 SGD plus a bonus for each sale via your unique link. ⚠️ </b></span></p>
+
+                    <p>To proceed, please <span class="warning-flag" data-flag="sign"><b>sign our collaboration agreement at innisfree-partnerships.co-deals.com within the next 12 hours. ⚠️</b></span>
+                    Then, share your <span class="warning-flag" data-flag="details"><b>full name, NRIC, home address, bank account no. and pin ⚠️</b></span> for verification and payment.</p>
+                    
+                    <p>Lastly, <span class="warning-flag" data-flag="photos"><b>send 3-5 unedited, high-resolution photos of yourself ⚠️</b>in natural lighting so our design team can create campaign mock-ups.</span></p>
+
+                    Can't wait to working with you 💚</h3>
+            </div>
+            <div id="end-overlay" class="end-overlay"></div>
+            <div id="end-overlay" class="end-overlay"></div>
+            <div id="final-option1" class="final-option1 base-ipad-content">ACCEPT</div>
+            <img src="bagged-safe.png" id="bagged-safe" class="rejected-img">
+            <div id="final-option2" class="final-option2 base-ipad-content">REJECT</div>
+            <img src="been-baited.png" id="been-baited" class="rejected-img">
+
+        </div>
+        <div id="question-overlay" class="q-rectangle base-ipad-content">
+            <img src="Q2.png" class="question-no">
+                <h1 class="question2">
+                     This link looks suspicious...<br> 
+                    <span class="highlight-question">What should you do next?</span>
+                </h1>
+            <div class="option-rectangle rectangle-1" data-result="wrong">
+                <div class="option-circle circle-1" data-result="wrong">
+                    <img src="option-A.png" class="a">
+                </div>
+                <h2 class="option-text text-1">
+                    Click on the link and quickly sign the contract before it expires.
+                </h2>
+            </div>
+
+                    <!-- option 2 -->
+            <div class="option-rectangle rectangle-2" data-result="wrong">
+                <div class="option-circle circle-2" data-result="wrong">
+                    <img src="option-B.png" class="b">
+                </div>
+                <h2 class="option-text text-2">
+                    Assume it's safe because the URL has 'innisfree' in it and the 12-hour deadline means they're professional.
+                </h2>
+            </div>
+
+                    <!-- option 3 -->
+            <div class="option-rectangle rectangle-3" data-result="correct">
+                <div class="option-circle circle-3" data-result="correct">
+                    <img src="option-C.png" class="c">
+                </div>
+                <h2 class="option-text text-3">
+                    Don't click it! Search for Innisfree's official website and check if this link structure is the same as the official ones.
+                </h2>
+            </div>
+        </div>          
+        
+        <div id="feedback-flash" class="feedback-flash hidden"></div>
+
+        <div id="happy-angel" class="happy-angel hidden">
+             <div class="angel-circle happy-angel-circle">
+                <img src="happy-angel.png" class="reaction-angel-img" draggable="false" ondragstart="return false;">
+             </div>
+             <div class="angel-sparkle"></div>
+ 
+             <div class="angel-explanation happy-explanation">
+                 <img src="speech-bubble.png" class="speech-bubble">
+                 <div class="reaction-text" id="happy-reaction-text"></div>
+             </div>
+         </div>
+ 
+         <div id="sad-angel" class="sad-angel hidden">                
+             <div class="angel-circle happy-angel-circle">
+                <img src="sad-angel.png" class="reaction-angel-img" draggable="false" ondragstart="return false;">
+             </div>
+             <div class="angel-sparkle"></div>
+ 
+             <div class="angel-explanation sad-explanation">
+                  <img src="speech-bubble.png" class="speech-bubble">
+                 <div class="reaction-text" id="sad-reaction-text"></div>
+             </div>
+         </div>
+ 
+         <div class="default-angel base-ipad-content">
+             <div class="angel-circle">
+                <img src="default-angel.png" draggable="false" ondragstart="return false"> 
+             </div>
+             <div class="angel-sparkle"></div>
+             <div class="angel-thoughts">
+                <img src="angel-thoughts.png" draggable="false" ondragstart="return false">
+                 <h2 class="thoughts-text"> 
+                     <div id="thoughts-typed"></div>
+                     <div id="final-question-text"></div>
+                     <div id="msg-thoughts-typed"></div>
+                 </h2>
+             </div>
+         </div>
+         
+         <div id="continue-button" class="continue-button">CONTINUE</div>
+         <div id="continue-button-2" class="continue-button button-2">CONTINUE</div>
+         <div id="takeaway-rect" class="takeaway-rect hidden">
+          <div class="takeaway-title">ANGEL'S REMINDERS</div>
+          <div id="takeaway-rect-text"></div>
+          <div id="takeaway-done" class="takeaway-done">DONE</div>
+         </div>
+         <div class="fade-cover" id="fade-cover"></div>
+    </div>
+</body>
+<script>
+  document.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+  const endOverlay = document.getElementById('end-overlay');
+  const finalQuestionTextEl = document.getElementById('final-question-text');
+  const finalOption1El = document.getElementById('final-option1');
+  const finalOption2El = document.getElementById('final-option2');  
+  const takeawayRect = document.getElementById('takeaway-rect');
+  const takeawayRectText = document.getElementById('takeaway-rect-text');
+  const takeawayDone = document.getElementById('takeaway-done');
+  const fadeCover = document.getElementById('fade-cover');
+
+  if (takeawayDone && fadeCover) {
+    takeawayDone.addEventListener('click', () => {
+      fadeCover.classList.add('show');
+      
+      setTimeout(() => {
+        window.location.href = 'page1.html';
+      }, 800); // match .fade-cover transition duration
+    });
+  }
+
+  const takeawayRectTextAccept = `
+    <ol>
+      <li>
+        <b>Always double-check before trusting.</b>
+        <ul>
+          <li>Look up brand accounts and links — not everything that looks official is real.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Keep your info private.</b>
+        <ul>
+          <li>Don’t share personal data or banking details through DMs, no matter how legit it sounds.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Be alert, not pressured.</b>
+        <ul>
+          <li>Scam accounts often rush you with deadlines or huge payouts to make you panic.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Protect your photos.</b>
+        <ul>
+          <li>Avoid sending high-quality or private shots — they can be easily misused or edited.</li>
+        </ul>
+      </li>
+      <li>
+        <b>When it feels off, log off.</b>
+        <ul>
+          <li>Walking away is always safer than risking your privacy or security.</li>
+        </ul>
+      </li>
+    </ol>
+  `;
+
+  const takeawayRectTextReject = `
+    <ol>
+      <li>
+        <b>Always double-check before trusting.</b>
+        <ul>
+          <li>Look up brand accounts and links — not everything that looks official is real.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Keep your info private.</b>
+        <ul>
+          <li>Don’t share personal data or banking details through DMs, no matter how legit it sounds.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Be alert, not pressured.</b>
+        <ul>
+          <li>Scam accounts often rush you with deadlines or huge payouts to make you panic.</li>
+        </ul>
+      </li>
+      <li>
+        <b>Protect your photos.</b>
+        <ul>
+          <li>Avoid sending high-quality or private shots — they can be easily misused or edited.</li>
+        </ul>
+      </li>
+      <li>
+        <b>When it feels off, log off.</b>
+        <ul>
+          <li>Walking away is always safer than risking your privacy or security.</li>
+        </ul>
+      </li>
+    </ol>
+  `;
+
+  function typeTitle(text, callback) {
+    if (!finalQuestionTextEl) {
+      if (typeof callback === "function") callback();
+      return;
+    }
+
+    finalQuestionTextEl.innerHTML = "";  // start empty
+    let i = 0;
+
+    function step() {
+      if (i < text.length) {
+        finalQuestionTextEl.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(step, 30);
+      } else if (typeof callback === "function") {
+        callback();
+      }
+    }
+
+    step();
+  }
+  // result images
+  const baggedSafeImg = document.getElementById('bagged-safe');
+  const beenBaitedImg = document.getElementById('been-baited');
+
+  function showResultImage(imgEl, isAccept) {
+  if (!imgEl) return;
+
+  // fade out angel, bubble, text, buttons
+  if (angelWrapper) angelWrapper.classList.add('fade-out');
+  if (angelThoughts) angelThoughts.classList.add('fade-out');
+  if (thoughtsTextWrapper) thoughtsTextWrapper.classList.add('fade-out');
+  if (finalOption1El) finalOption1El.classList.add('fade-out');
+  if (finalOption2El) finalOption2El.classList.add('fade-out');
+
+  // reset + play image pop-in-out (4s animation)
+  imgEl.style.opacity = '1';
+  imgEl.classList.remove('show-result');
+  void imgEl.offsetWidth;
+  imgEl.classList.add('show-result');
+}
+
+  // connect buttons to images
+  // ACCEPT
+if (finalOption1El) {
+  finalOption1El.addEventListener('click', () => {
+    // immediately disable both final buttons to prevent double-clicks
+    finalOption1El.style.pointerEvents = 'none';
+    if (finalOption2El) finalOption2El.style.pointerEvents = 'none';
+    finalOption1El.classList.add('final-option-disabled');
+    if (finalOption2El) finalOption2El.classList.add('final-option-disabled');
+
+    showResultImage(beenBaitedImg, true);
+
+    setTimeout(() => {
+      angelWrapper.classList.add('hide');
+      angelThoughts.classList.add('hide');
+      thoughtsTextWrapper.classList.add('hide');
+
+      // communal rectangle below sad angel
+      if (takeawayRect && takeawayRectText) {
+        takeawayRectText.innerHTML = takeawayRectTextAccept;
+        takeawayRect.classList.remove('hidden');
+        takeawayRect.classList.remove('show');
+        void takeawayRect.offsetWidth;
+        takeawayRect.classList.add('show');
+        // ensure DONE is not clickable until player clicks the angel's CONTINUE
+        if (takeawayDone) {
+          takeawayDone.style.pointerEvents = 'none';
+          takeawayDone.classList.add('disabled');
+        }
+      }
+
+      showReaction(false, 'finalAccept');
+    }, 4000);
+  });
+}
+
+// REJECT
+if (finalOption2El) {
+  finalOption2El.addEventListener('click', () => {
+    // immediately disable both final buttons to prevent double-clicks
+    finalOption2El.style.pointerEvents = 'none';
+    if (finalOption1El) finalOption1El.style.pointerEvents = 'none';
+    finalOption2El.classList.add('final-option-disabled');
+    if (finalOption1El) finalOption1El.classList.add('final-option-disabled');
+
+    showResultImage(baggedSafeImg, false);
+
+    setTimeout(() => {
+      angelWrapper.classList.add('hide');
+      angelThoughts.classList.add('hide');
+      thoughtsTextWrapper.classList.add('hide');
+
+      // communal rectangle below happy angel
+      if (takeawayRect && takeawayRectText) {
+        takeawayRectText.innerHTML = takeawayRectTextReject;
+        takeawayRect.classList.remove('hidden');
+        takeawayRect.classList.remove('show');
+        void takeawayRect.offsetWidth;
+        takeawayRect.classList.add('show');
+        // ensure DONE is not clickable until player clicks the angel's CONTINUE
+        if (takeawayDone) {
+          takeawayDone.style.pointerEvents = 'none';
+          takeawayDone.classList.add('disabled');
+        }
+      }
+
+      showReaction(true, 'finalReject');
+    }, 4000);
+  });
+}
+
+
+  const finalQuestionFullText =
+    "Now that you've investigated this invitation <br> further, what's your final decision?";
+  const acceptBtn = finalOption1El;
+  const rejectBtn = finalOption2El;
+  const thoughtsElement = document.getElementById('thoughts-typed');
+  const continueButton = document.getElementById('continue-button');
+
+  const angelWrapper = document.querySelector('.default-angel');  
+  const angelThoughts = document.querySelector('.angel-thoughts'); 
+  const thoughtsTextWrapper = document.querySelector('.thoughts-text');
+  
+  const pages = [
+    [
+      "Let's take a look at the DM!",
+      "But first, let's go through",
+      "what you need to do...",
+    ],
+    [
+      "You'll find some '⚠️' in the DM - Click",
+      "on them and answer each question!",
+      "Watch out for online scams while playing.",
+      "All the best and stay safe!",
+    ]
+  ];
+
+  let currentPage = 0;
+  const typingSpeed = 40;
+
+  function typePage(pageIndex, onComplete) {
+    const lines = pages[pageIndex];
+    const fullText = lines.join('\n');
+    let index = 0;
+    thoughtsElement.innerHTML = '';
+
+    function typeNextChar() {
+      if (index <= fullText.length) {
+        const current = fullText.slice(0, index);
+        thoughtsElement.innerHTML = current.replace(/\n/g, '<br>');
+        index++;
+        setTimeout(typeNextChar, typingSpeed);
+      } else if (typeof onComplete === 'function') {
+        onComplete();
+      }
+    }
+
+    typeNextChar();
+  }
+
+  window.addEventListener('load', () => {
+    typePage(currentPage, () => {
+      continueButton.classList.add('visible');
+    });
+  });
+
+  continueButton.addEventListener('click', () => {
+    if (currentPage === pages.length - 1) {
+      angelWrapper.classList.add('hide');
+      angelThoughts.classList.add('hide');
+      thoughtsTextWrapper.classList.add('hide');
+      continueButton.classList.remove('visible');
+      return;
+    }
+
+    continueButton.classList.remove('visible');
+    currentPage += 1;
+
+    typePage(currentPage, () => {
+      continueButton.classList.add('visible');
+    });
+  });
+
+  const questionOverlay = document.getElementById('question-overlay');  
+  const questionImg = document.querySelector('.question-no');
+  const optionRects = document.querySelectorAll('.option-rectangle');
+  const ipadOverlay = document.getElementById('ipad-overlay');
+  const ipadWhiteOverlay = document.getElementById('ipad-white-overlay');
+    let allQuestionsDone = false;
+    window.debugAllFlags = () => {
+        console.log('usedFlags2:', Array.from(usedFlags2));
+        console.log('allQuestionsDone:', allQuestionsDone);
+    };
+    const answeredFlags = new Set();
+        let currentFlagKey = null;
+    let whiteOverlayScheduled = false;   
+
+    window.debugAllFlags = () => {
+      console.log('usedFlags2:', Array.from(usedFlags2));
+      console.log('allQuestionsDone:', allQuestionsDone);
+      console.log('answeredFlags:', Array.from(answeredFlags));
+      };
+
+  const feedbackFlash = document.getElementById('feedback-flash');
+
+  const happyAngel = document.getElementById('happy-angel');
+  const sadAngel = document.getElementById('sad-angel');
+  const happyText = document.getElementById('happy-reaction-text');
+  const sadText = document.getElementById('sad-reaction-text');
+
+  happyText.textContent =
+    "That’s right! Always check links against the brand’s official site or contact them directly — it helps you avoid phishing and fake contract scams.";
+
+  const questions = {
+    payment: {
+      title: "What a rare good deal!",
+      highlight: "But wait... is this too good to be true?",
+      options: [
+        {
+          text: "Wow, this is perfect! I must quickly give them my bank details so they'll pay me before they change their minds.",
+          result: "wrong",
+          wrongKey: "paymentA"
+        },
+        {
+          text: " There's no point in checking, I'll just go with my gut feeling; it's always right.",
+          result: "wrong",
+          wrongKey: "paymentB"
+        },
+        {
+          text: " This amount seems unusually high for a micro-influencer. Let me check if the legitimacy of this campaign.",
+          result: "correct",
+          correctKey:"paymentC"
+        }
+      ]
+    },
+    sign: {
+      title: "This URL looks a bit off...",
+      highlight: "What should you do next?",
+      options: [
+        {
+          text: "Click on the link and quickly sign the contract before it expires.",
+          result: "wrong",
+          wrongKey: "signA"
+        },
+        {
+          text: "Don't click it! Search for Innisfree's official website and check if this link structure is the same as the official ones.",
+          result: "correct",
+          correctKey:"signB"
+        },
+        {
+          text: "Assume it's safe because the URL has 'innisfree' in it and the 12-hour deadline means they're professional.",
+          result: "wrong",
+          wrongKey: "signC"
+        }
+      ]
+    },
+    details: {
+      title: "They're asking for your personal information...",
+      highlight: "What is the safest response?",
+      options: [
+        {
+          text: "Refuse to share these details and verify the legitimacy first.",
+          result: "correct",
+          correctKey: "detailsA"
+        },
+        {
+          text: "Send all your personal details because they said it’s ‘for verification’.",
+          result: "wrong",
+          wrongKey: "detailsB"
+        },
+        {
+          text: "Send my full name and NRIC but keep my bank details a secret. That should be safe!",
+          result: "wrong",
+          wrongKey:"detailsC"
+        }
+      ]
+    },
+    photos: {
+        title: "They want photos of you! Seems harmless... right?",
+      highlight: "What should you do?",
+      options: [
+        {
+          text: "Send selfies I've posted on social media before",
+          result: "wrong",
+          wrongKey: "photosA"
+        },
+        {
+          text: "Send unedited photos I've never posted before, so the campaign feels more 'exclusive'!",
+          result: "wrong",
+          wrongKey: "photosB"
+        },
+        {
+          text: "Don't send any photos until I've confirmed this is the official brand and we have a verified, confirmed legal agreement.",
+          result: "correct",
+          correctKey:"photosC"
+        }
+      ]
+    }
+  };
+
+  const wrongExplanations = {
+    paymentA: "Scammers purposely dangle big offers to entice you so you'll lower your guard and skip all the checks! Instead, pause and verify the brand and campaign to see if it's a scam.",
+    paymentB: "Relying on 'gut feeling' ignores real warning signs and practical checks, leaving you vulnerable to scams. Instead, back up your instincts by checking campaign details on official channels and investigate futher.",
+    signA: "You should never share personal information through suspicious links - scammers often use fake sites to steal your information for impersonation or fraud. Always verify the site through the brand’s official website first.",
+    signC: "Short deadlines are a classic pressure tactic. Always pause and verify the link on the brand’s official website before signing anything.",
+    detailsB: "Stop! You're handing over everything needed for identity theft, and direct access to your bank account! They can steal all your money and accounts being open to your name!",
+    detailsC: "Even without your bank details, scammers can easily impersonate you, apply for services and gain access to online accounts! Instead, treat all your personal data as highly sensitive. Always verify through official channels before sharing anything!",
+    photosA: "Scammers can edit these high-quality images and use them as deepfakes, fake ads, or blackmail material without your consent!",
+    photosB: "Private, never-posted photos are EVEN MORE dangerous to share! If misused, it's harder to prove they were edited and taken out of context.",
+    finalAccept: "<span class=\"danger-word\">OH DEAR... </span> You've fallen for an online scam... Take note of the angel's reminders so you'll stay safe while surfing the net!"
+  };
+
+  const correctExplanations = {
+    paymentC: "Many scams use 'too good to be true' payments to lure you into signing the contract and sharing sensitive bank details with them! Always confirm deals, especially high-paying ones, through official websites or verified emails.",
+    signB: "That's right! Always verify and compare links against the brand's official domain or contact them through official channels to confirm. This avoids falling for phishing and fake contract sites.",
+    detailsA: "That’s right! Never share personal info through random links or DMs. This reduces the risks of fraud and major data theft! If they insist, it’s a red flag — walk away!",
+    photosC: "Great! You protected your image from being misused for impersonation, deepfakes, or image abuse while also checking if this collaboration is legitimate!",
+    finalReject: "<span class=\"safe-word\">CONGRATULATIONS! </span>You made the correct final decision! Take note of the angel's reminders so you can continue to stay safe while surfing the net!"
+  };
+
+  const questionImages = {
+  payment: 'Q2.png',
+  sign: 'Q3.png',
+  details: 'Q4.png',
+  photos: 'Q5.png'
+};
+
+  function loadQuestion(flagKey) {
+    const qData = questions[flagKey];
+    if (!qData) return;
+    currentFlagKey = flagKey;
+
+    const questionTitle = document.querySelector('.question2');
+    questionTitle.innerHTML = `
+      ${qData.title}<br>
+      <span class="highlight-question">${qData.highlight}</span>
+    `;
+
+    const rects = document.querySelectorAll('.option-rectangle');
+
+    qData.options.forEach((opt, index) => {
+      const rect = rects[index];
+      if (!rect) return;
+
+      // Set correct / wrong
+      rect.dataset.result = opt.result;
+
+      // Option text
+      const textEl = rect.querySelector('.option-text');
+      textEl.textContent = opt.text;
+
+      // Wrong explanation key
+      if (opt.result === 'wrong' && opt.wrongKey) {
+        rect.dataset.wrongKey = opt.wrongKey;
+      } else {
+        rect.dataset.wrongKey = '';
+      }
+
+      // Correct explanation key
+      if (opt.result === 'correct' && opt.correctKey) {
+        rect.dataset.correctKey = opt.correctKey;
+      } else {
+        rect.dataset.correctKey = '';
+      }
+
+      // Reset visual states
+      rect.classList.remove('selected-correct', 'selected-wrong', 'faded');
+    });
+
+    // Also reset angel overlays when a new question loads
+    happyAngel.classList.add('hidden');
+    sadAngel.classList.add('hidden');
+    happyAngel.classList.remove('visible');
+    sadAngel.classList.remove('visible');
+    happyAngel.querySelector('.angel-explanation').classList.remove('show-bubble');
+    sadAngel.querySelector('.angel-explanation').classList.remove('show-bubble');
+    //angelWrapper.classList.remove('hide');
+    continueButton2.classList.remove('visible');
+
+    // Re-enable clicking for the newly loaded question
+    optionRects.forEach(r => {
+      r.style.pointerEvents = 'auto';
+    });
+  }
+
+  function typeFinalQuestion(onComplete) {
+  if (!finalQuestionTextEl) return;
+
+  finalQuestionTextEl.style.opacity = '1';
+  let i = 0;
+  let rendered = '';
+  finalQuestionTextEl.innerHTML = '';
+
+  function step() {
+    if (i < finalQuestionFullText.length) {
+      const ch = finalQuestionFullText.charAt(i);
+      rendered += ch;
+
+      // update as HTML so <br> is interpreted as a line break
+      finalQuestionTextEl.innerHTML = rendered;
+      i++;
+      setTimeout(step, 30);
+    } else if (typeof onComplete === 'function') {
+      onComplete();
+    }
+  }
+
+  step();
+}
+
+  function showFinalOptions() {
+    if (!finalOption1El || !finalOption2El) return;
+    // ensure final buttons are enabled when presented
+    finalOption1El.classList.remove('final-option-disabled');
+    finalOption2El.classList.remove('final-option-disabled');
+    finalOption1El.style.pointerEvents = 'auto';
+    finalOption2El.style.pointerEvents = 'auto';
+    finalOption1El.classList.add('final-option-visible');
+    finalOption2El.classList.add('final-option-visible');
+  }
+
+  const continueButton2 = document.getElementById('continue-button-2');
+    const reactionTypingSpeed = 25; // ms per char
+
+    function typeReaction(targetEl, fullText, onComplete) {
+      let i = 0;
+      targetEl.innerHTML = '';
+
+      function step() {
+        if (i < fullText.length) {
+          const ch = fullText.charAt(i);
+          i++;
+          targetEl.innerHTML = fullText.slice(0, i);
+          setTimeout(step, reactionTypingSpeed);
+        } else if (typeof onComplete === 'function') {
+          onComplete();
+        }
+      }
+
+      step();
+    }
+
+
+    function showReaction(isCorrect, wrongKey) {
+  angelWrapper.classList.add('hide');
+
+  let targetAngel, targetExplanation, textTarget, fullText;
+
+  if (isCorrect) {
+    targetAngel = happyAngel;
+    targetExplanation = happyAngel.querySelector('.angel-explanation');
+    textTarget = happyText;
+    fullText = correctExplanations[wrongKey] || "...";
+  } else {
+    targetAngel = sadAngel;
+    targetExplanation = sadAngel.querySelector('.angel-explanation');
+    textTarget = sadText;
+    fullText = wrongExplanations[wrongKey] || "...";
+  }
+
+  targetAngel.classList.remove('hidden', 'pop-in');
+  targetAngel.style.opacity = '1';
+  targetExplanation.classList.add('show-bubble');
+  void targetAngel.offsetWidth;
+  targetAngel.classList.add('pop-in');
+
+  typeReaction(textTarget, fullText, () => {
+    continueButton2.classList.add('visible');
+  });
+}
+
+  continueButton2.addEventListener('click', () => {
+  console.log('DEBUG on continue2:', {
+    allQuestionsDone,
+    currentFlagKey,
+    whiteOverlayScheduled,
+    hasEndOverlay: !!endOverlay
+  });
+
+  // When player clicks the angel's CONTINUE, enable the final DONE button (if takeaway is shown)
+  if (takeawayRect && takeawayRect.classList.contains('show') && takeawayDone) {
+    takeawayDone.style.pointerEvents = 'auto';
+    takeawayDone.classList.remove('disabled');
+  }
+
+  if (!whiteOverlayScheduled &&
+    allQuestionsDone &&
+    endOverlay) {
+  whiteOverlayScheduled = true;
+  setTimeout(() => {
+  console.log('Showing end overlay');
+  endOverlay.classList.add('show');
+
+  // wait for end-overlay fade (0.8s), THEN show angel + bubble + text
+  setTimeout(() => {
+    angelWrapper.classList.remove('hide');
+    angelThoughts.classList.remove('hide');
+    thoughtsTextWrapper.classList.remove('hide');
+    angelWrapper.classList.add('final-qn-angel');
+
+    // clear old text from the bubble
+    thoughtsElement.textContent = '';
+    if (finalQuestionTextEl) finalQuestionTextEl.textContent = '';
+
+    // type final question, then show options
+    typeFinalQuestion(() => {
+      showFinalOptions();
+    });
+  }, 800);
+}, 2000);
+}
+
+  // existing fade-out of angels and question overlay...
+  continueButton2.style.opacity = '0';
+  happyAngel.style.opacity = '0';
+  sadAngel.style.opacity = '0';
+  ipadOverlay.style.opacity = '0';
+
+  setTimeout(() => {
+    continueButton2.classList.remove('visible');
+    continueButton2.style.opacity = '';
+
+    happyAngel.classList.add('hidden');
+    sadAngel.classList.add('hidden');
+    happyAngel.classList.remove('pop-in');
+    sadAngel.classList.remove('pop-in');
+    happyAngel.style.opacity = '';
+    sadAngel.style.opacity = '';
+
+    happyText.textContent = '';
+    sadText.textContent = '';
+
+    ipadOverlay.classList.remove('show-success', 'show-error');
+    ipadOverlay.style.opacity = '';
+
+    questionOverlay.classList.remove('wipe-in');
+    questionOverlay.style.opacity = '0';
+    questionOverlay.style.transform = 'scale(0)';
+  }, 400);
+});
+
+  // Helper: flash whole game lightly (optional)
+  function flashGame(color) {
+    if (!feedbackFlash) return;
+    feedbackFlash.style.backgroundColor = color;
+    feedbackFlash.classList.remove('hidden');
+    feedbackFlash.style.opacity = '0.4';
+    setTimeout(() => {
+      feedbackFlash.style.opacity = '0';
+      feedbackFlash.classList.add('hidden');
+    }, 300);
+  }
+
+  // Helper: iPad green/red overlay
+  function flashIpad(isCorrect) {
+    if (!ipadOverlay) return;
+    ipadOverlay.classList.remove('show-success', 'show-error');
+
+    if (isCorrect) {
+      ipadOverlay.classList.add('show-success');
+    } else {
+      ipadOverlay.classList.add('show-error');
+    }
+  }
+
+  // Helper: clear option visual states
+  function resetOptions() {
+    optionRects.forEach(rect => {
+      rect.classList.remove('selected-correct', 'selected-wrong', 'faded');
+      // keep pointer-events alone here; we disable immediately on selection and
+      // re-enable when a new question loads
+    });
+  }
+
+  // Attach click handlers to each option
+  optionRects.forEach(rect => {
+    rect.addEventListener('click', () => {
+      // ignore if already selected (safety)
+      if (rect.classList.contains('selected-correct') ||
+          rect.classList.contains('selected-wrong')) {
+        return;
+      }
+
+      // Immediately make all options non-clickable for this question
+      optionRects.forEach(r => {
+        r.style.pointerEvents = 'none';
+      });
+
+      const isCorrect = rect.dataset.result === 'correct';
+      const key = isCorrect
+        ? (rect.dataset.correctKey || '')
+        : (rect.dataset.wrongKey || '');
+
+      // clear previous visuals
+      resetOptions();
+
+      if (isCorrect) {
+        // correct chosen: highlight it green, fade all others
+        rect.classList.add('selected-correct');
+        optionRects.forEach(other => {
+          if (other !== rect) other.classList.add('faded');
+        });
+      } else {
+        // wrong chosen: highlight chosen red, highlight correct one green,
+        // fade the remaining option(s)
+        rect.classList.add('selected-wrong');
+
+        const correctRect = Array.from(optionRects).find(r => r.dataset.result === 'correct');
+        if (correctRect) correctRect.classList.add('selected-correct');
+
+        optionRects.forEach(other => {
+          if (other !== rect && other !== correctRect) other.classList.add('faded');
+        });
+      }
+
+      if (currentFlagKey) {
+        answeredFlags.add(currentFlagKey);
+        checkAllQuestionsDone();
+      }
+
+      flashIpad(isCorrect);
+      flashGame(isCorrect ? 'rgba(0,255,0,0.3)' : 'rgba(255,0,0,0.3)');
+      showReaction(isCorrect, key);
+
+    });
+  });
+
+  // ---------- Trigger overlay per warning flag ----------
+const collabText2 = document.querySelector('.collab-text');
+const usedFlags2 = new Set();
+
+function checkAllQuestionsDone() {
+  const requiredFlags = ['payment', 'sign', 'details', 'photos'];
+  const missing = requiredFlags.filter(f => !answeredFlags.has(f));
+  if (missing.length === 0) {
+    allQuestionsDone = true;
+    console.log('allQuestionsDone = true');
+  } else {
+    console.log('Still missing:', missing);
+  }
+}
+
+collabText2.addEventListener('click', (e) => {
+  const flagEl = e.target.closest('.warning-flag');
+  if (!flagEl) return;
+
+  const key = flagEl.dataset.flag; // "payment", "sign", "details", "photos"
+  if (!key || !questions[key]) return;
+
+  if (usedFlags2.has(key)) return;   // optional: only once per line
+  usedFlags2.add(key);
+
+  flagEl.style.opacity = '0.4';
+  flagEl.style.pointerEvents = 'none';
+
+  if (questionImages[key]) {
+    questionImg.src = questionImages[key];
+  }
+
+  loadQuestion(key);
+
+  questionOverlay.classList.remove('wipe-in');
+  void questionOverlay.offsetWidth;
+  questionOverlay.classList.add('wipe-in');
+});
+  // ensure angel images cannot be dragged or moved (extra guard for touch/old browsers)
+  (() => {
+    const imgs = document.querySelectorAll('.default-angel img, .angel-thoughts img, .reaction-angel-img');
+    imgs.forEach(img => {
+      img.setAttribute('draggable', 'false');
+      img.ondragstart = () => false;
+      img.style.userSelect = 'none';
+      img.style.webkitUserDrag = 'none';
+      img.addEventListener('dragstart', e => e.preventDefault());
+      // prevent accidental pointer/touch start drags
+      img.addEventListener('mousedown', e => e.preventDefault());
+      img.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+    });
+  })();
+</script>
+</html>
